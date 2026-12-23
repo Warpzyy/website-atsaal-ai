@@ -1,0 +1,25 @@
+{
+  "color": {
+    "carbon": { "$value": "#000000", "$type": "color", "$description": "Carbon — Primary text, card borders, filled CTA background, logo mark" },
+    "paper-white": { "$value": "#ffffff", "$type": "color", "$description": "Paper White — Page canvas, card surfaces, outlined button fills" },
+    "sky-wash": { "$value": "#dceeff", "$type": "color", "$description": "Sky Wash — Hero section background, light blue pastel ground" },
+    "concrete-gray": { "$value": "#cccccc", "$type": "color", "$description": "Concrete Gray — Secondary section background" },
+    "soft-mist": { "$value": "#e9e9e9", "$type": "color", "$description": "Soft Mist — Subtle button and surface tints" },
+    "electric-blue": { "$value": "#4da2ff", "$type": "color", "$description": "Electric Blue — Dominant brand color" },
+    "mint-pop": { "$value": "#55db9c", "$type": "color", "$description": "Mint Pop — Green wash for highlight backgrounds" },
+    "lavender": { "$value": "#e9ccff", "$type": "color", "$description": "Lavender — Soft accent wash for cards, tags, sticker fills" },
+    "ember": { "$value": "#fb4903", "$type": "color", "$description": "Ember — Hot accent for sticker icons, badge fills" },
+    "sunburst": { "$value": "#ffd731", "$type": "color", "$description": "Sunburst — Sticker coin fills, highlight accents" },
+    "voltage-violet": { "$value": "#5c4ade", "$type": "color", "$description": "Voltage Violet — Deep accent for secondary CTAs" }
+  },
+  "font": {
+    "lateral": { "$value": "Lateral", "$type": "fontFamily" },
+    "aeonik-pro": { "$value": "Aeonik Pro", "$type": "fontFamily" }
+  },
+  "surface": {
+    "sky-wash": { "$value": "#dceeff", "$type": "color" },
+    "paper-white": { "$value": "#ffffff", "$type": "color" },
+    "concrete-gray": { "$value": "#cccccc", "$type": "color" },
+    "sticker-surfaces": { "$value": "#e9ccff", "$type": "color" }
+  }
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATSAAL NAJWAN — Probabilitas Lab</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] } };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <header class="sticker-box topbar">
+      <div class="brand-group">
+        <div class="brand-badge">P<sub>x</sub></div>
+        <div class="brand-title">ATSAAL NAJWAN</div><span class="env-pill" id="aiModeBadge">AI: .env Check</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="btnTopSim" class="btn-pill btn-mint">Jalankan Simulasi</button>
+        <button type="button" id="btnTopAI" class="btn-pill btn-dark">Rangkuman &amp; Studi Kasus AI</button>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <div class="hero-chips">
+        <span class="chip-tag chip-sun">8 DISTRIBUSI</span>
+        <span class="chip-tag chip-lav">MONTE CARLO</span>
+        <span class="chip-tag chip-ember">AI STUDIO</span>
+      </div>
+      <h1 class="hero-dist-title" id="heroDistName">HIPERGEOMETRIK</h1>
+      <p class="hero-sub">Kalkulator interaktif distribusi probabilitas <strong>diskrit &amp; kontinu</strong> dengan rumus otomatis, diagram PMF/PDF, solusi step-by-step, simulasi berjalan, dan generator studi kasus berbasis AI.</p>
+    </section>
+
+    <section class="sticker-box selector-card">
+      <div class="selector-row">
+        <span class="selector-label">DISKRIT</span>
+        <button class="dist-btn" data-dist="binomial">Binomial</button>
+        <button class="dist-btn active" data-dist="hypergeometric">Hipergeometrik</button>
+        <button class="dist-btn" data-dist="geometric">Geometrik</button>
+        <button class="dist-btn" data-dist="poisson">Poisson</button>
+      </div>
+      <div class="selector-row">
+        <span class="selector-label">KONTINU</span>
+        <button class="dist-btn" data-dist="normal">Normal</button>
+        <button class="dist-btn" data-dist="uniform">Uniform</button>
+        <button class="dist-btn" data-dist="gamma">Gamma</button>
+        <button class="dist-btn" data-dist="beta">Beta</button>
+      </div>
+    </section>
+
+    <section class="sticker-box header-dist-card">
+      <div>
+        <span class="cat-pill" id="distCategory">DISKRIT</span>
+        <h2 id="distHeading">Distribusi Hipergeometrik</h2>
+      </div>
+      <div class="formula-wrap" id="formulaBox">$$P(X = k) = \frac{\binom{K}{k}\binom{N-K}{n-k}}{\binom{N}{n}}$$</div>
+    </section>
+
+    <section class="grid-3">
+      <div class="col-card col-white">
+        <h3>Parameter Input</h3>
+        <form id="paramForm" class="param-grid"></form>
+        <div class="sim-controls">
+          <label style="font-size:12px;font-weight:700;">n simulasi:</label>
+          <input type="number" id="simN" value="1000" min="50" max="5000" step="50" style="width:92px;" />
+          <button type="button" id="btnCalc" class="btn-pill btn-dark">Hitung</button>
+          <button type="button" id="btnPlay" class="btn-pill btn-sun">▶ Simulasi</button>
+        </div>
+      </div>
+
+      <div class="col-card col-sky">
+        <h3>Ringkasan SciPy</h3>
+        <div class="kpi-row">
+          <div class="kpi-box"><span>PMF / PDF</span><strong id="kpiPoint">-</strong></div>
+          <div class="kpi-box"><span>CDF P(X≤x)</span><strong id="kpiCdf">-</strong></div>
+          <div class="kpi-box"><span>Mean μ</span><strong id="kpiMean">-</strong></div>
+          <div class="kpi-box"><span>Sim Mean</span><strong id="kpiSimMean">-</strong></div>
+        </div>
+        <ul class="steps-list" id="stepsList"></ul>
+      </div>
+
+      <div class="col-card col-mint">
+        <h3>Status Simulasi Berjalan</h3>
+        <div class="kpi-row">
+          <div class="kpi-box"><span>Batch</span><strong id="kpiBatch">0/10</strong></div>
+          <div class="kpi-box"><span>Selisih μ</span><strong id="kpiDiff">-</strong></div>
+        </div>
+        <p style="font-size:13px;font-weight:600;line-height:1.5;">Simulasi berjalan mengupdate histogram kumulatif secara bertahap berdasarkan hasil perhitungan SciPy, lalu AI menyusun jawaban dulu sebelum dirangkum menjadi soal.</p>
+      </div>
+    </section>
+
+    <section class="sticker-box chart-card">
+      <div class="chart-head">
+        <span>Diagram Teori (PMF / PDF) &amp; Simulasi Berjalan</span>
+        <span id="simStatusText">Menunggu simulasi...</span>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-box"><canvas id="theoryChart"></canvas></div>
+        <div class="chart-box"><canvas id="simChart"></canvas></div>
+      </div>
+    </section>
+
+    <section id="aiSection" class="ai-card">
+      <h2>AI Statistical Assistant — Jawaban Dulu → Rangkum Jadi Soal</h2>
+      <div class="ai-btns">
+        <button class="btn-pill btn-sun" data-action="jawaban_lalu_soal">Jawaban Dulu → Rangkum Soal</button>
+        <button class="btn-pill btn-dark" data-action="rangkum_soal">Rangkum Jadi Soal</button>
+        <button class="btn-pill btn-mint" data-action="simulasi_vs_teori">Simulasi vs Teori</button>
+        <button class="btn-pill btn-violet" data-action="soal_pembahasan">Soal + Pembahasan</button>
+      </div>
+      <div class="ai-output" id="aiOutput">Menyiapkan jawaban dan rangkuman soal...</div>
+      <form id="aiChatForm" class="ai-chat">
+        <input type="text" id="aiChatInput" placeholder="Tanya sesuatu tentang hasil hitungan &amp; simulasi..." />
+        <button type="submit" class="btn-pill btn-dark">Kirim</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
